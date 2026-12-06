@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/mitsuruog/css-word-break-checker/tree/main.svg?style=svg)](https://circleci.com/gh/mitsuruog/css-word-break-checker/tree/main) [![codecov](https://codecov.io/gh/mitsuruog/css-word-break-checker/branch/main/graph/badge.svg?token=WQWEYUN1HQ)](https://codecov.io/gh/mitsuruog/css-word-break-checker)
+[![CI](https://github.com/mitsuruog/css-word-break-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/mitsuruog/css-word-break-checker/actions/workflows/ci.yml)
 
 # css-word-break-checker
 

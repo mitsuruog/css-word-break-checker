@@ -1,25 +1,25 @@
 import { isValidSiteURL } from "./shared/services/validation";
-import { buildNodeFilter } from "./shared/services/nodeFilter";
-import { restoreOptions } from "./shared/services/store";
+import { replaceTextNodes } from "./shared/services/replaceText";
+import { migrateLegacyOptions, restoreOptions } from "./shared/services/store";
 
-chrome.browserAction.onClicked.addListener(({ url = "" }) => {
-  if (!isValidSiteURL(url)) {
+chrome.runtime.onInstalled.addListener(async ({ reason }) => {
+  if (reason === "update") {
+    await migrateLegacyOptions();
+  }
+});
+
+chrome.action.onClicked.addListener(async (tab) => {
+  if (tab.id === undefined || !isValidSiteURL(tab.url ?? "")) {
     return;
   }
-  restoreOptions(options => {
-    const { replacemetText, ignoreSelectors } = options;
-    chrome.tabs.executeScript({
-      code: `
-    ;(function() {
-      let node;
-      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, ${buildNodeFilter(ignoreSelectors)}, false);
-      while (node = walk.nextNode()) {
-        if (node.textContent.trim()) {
-          node.textContent = "${replacemetText}";
-        }
-      }
-    })();
-    `,
+  try {
+    const { replacementText, ignoreSelectors } = await restoreOptions();
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: replaceTextNodes,
+      args: [replacementText, ignoreSelectors.split("\n")],
     });
-  });
+  } catch (e) {
+    console.error(e);
+  }
 });
