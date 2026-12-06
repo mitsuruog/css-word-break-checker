@@ -13,7 +13,7 @@ export function isValidCSSSelector(value: string): boolean {
   try {
     document.querySelector(value);
     return true;
-  } catch(e) {
+  } catch {
     return false;
   }
 }

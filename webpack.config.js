@@ -1,7 +1,3 @@
-const webpack = require("webpack");
-const {
-  CleanWebpackPlugin
-} = require("clean-webpack-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
 const path = require("path");
 
@@ -14,26 +10,16 @@ module.exports = {
     options: "./src/options.ts",
   },
   module: {
-    rules: [{
-      enforce: "pre",
-      test: /\.tsx?$/,
-      use: {
-        loader: "eslint-loader",
-        options: {
-          fix: true
-        },
+    rules: [
+      {
+        test: /\.tsx?$/,
+        use: "ts-loader",
+        exclude: /node_modules/,
       },
-      exclude: /node_modules/,
-    },
-    {
-      test: /\.tsx?$/,
-      use: "ts-loader",
-      exclude: /node_modules/,
-    },
-    {
-      test: /\.css$/i,
-      use: ["style-loader", "css-loader"],
-    },
+      {
+        test: /\.css$/i,
+        use: ["style-loader", "css-loader"],
+      },
     ],
   },
   resolve: {
@@ -42,9 +28,9 @@ module.exports = {
   output: {
     filename: "[name].js",
     path: path.resolve("dist"),
+    clean: true,
   },
   plugins: [
-    new CleanWebpackPlugin(),
     new CopyPlugin({
       patterns: [
         "_locales/**/*",
@@ -52,9 +38,9 @@ module.exports = {
         "manifest.json",
         {
           from: "**/*.html",
-          context: "src"
+          context: "src",
         },
-      ]
+      ],
     }),
   ],
 };
